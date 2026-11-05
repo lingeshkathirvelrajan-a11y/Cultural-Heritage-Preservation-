@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-charcoal bg-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-glass rounded-2xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-accent-500/10 backdrop-blur-md border border-accent-200/20 shadow-glass rounded-2xl;
+  }
+
+  /* Cultural card */
+  .heritage-card {
+    @apply bg-soft-cream rounded-2xl shadow-cultural border border-primary-200/50 transition-all duration-300 overflow-hidden;
+  }
+  .heritage-card:hover {
+    @apply shadow-cultural-lg -translate-y-1;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-buff-gradient text-accent-600 font-semibold px-6 py-3 rounded-xl shadow-cultural
+           transition-all duration-300 hover:bg-brown-gradient hover:text-white hover:shadow-cultural-lg
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply border-2 border-accent-500 text-accent-500 font-semibold px-6 py-3 rounded-xl
+           transition-all duration-300 hover:bg-accent-500 hover:text-white
+           focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-accent-500 font-medium px-4 py-2 rounded-lg transition-all duration-200
+           hover:bg-primary-100 focus:outline-none;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-primary-200 bg-white/80
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent
+           transition-all duration-200 text-charcoal placeholder-gray-400;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl font-bold text-accent-600;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-buff {
+    @apply badge bg-primary-100 text-accent-600;
+  }
+
+  .badge-green {
+    @apply badge bg-green-100 text-green-700;
+  }
+
+  .badge-red {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-300;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-400 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-400;
+  }
+
+  /* Page transition wrapper */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 400ms, transform 400ms;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-gradient-to-r from-primary-100 via-primary-200 to-primary-100 rounded-lg;
+    background-size: 200% 100%;
+  }
+
+  /* Cultural pattern overlay */
+  .pattern-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F0DC82' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Map container */
+  .map-container {
+    @apply w-full h-96 rounded-2xl overflow-hidden shadow-cultural z-0;
+  }
+  .map-container .leaflet-container {
+    @apply h-full w-full rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-500 to-accent-700;
+  }
+
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700;
+  }
+}
+
+/* Leaflet fix */
+.leaflet-container {
+  z-index: 1;
+}
+
+/* React-slick */
+.slick-prev:before,
+.slick-next:before {
+  color: #5C4033 !important;
+}
+
+/* Toast customization */
+.Toastify__toast {
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+}
